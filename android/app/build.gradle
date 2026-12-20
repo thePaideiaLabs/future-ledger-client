@@ -1,0 +1,67 @@
+plugins {
+    id 'com.android.application'
+}
+
+// ------------------------------------------------------------------
+// Release signing: keys and passwords are never committed.
+//
+// Create app/keystore.properties locally (already in .gitignore):
+//     storeFile=release.keystore
+//     storePassword=...
+//     keyAlias=...
+//     keyPassword=...
+//
+// Without it the release build produces an unsigned APK instead of failing.
+// ------------------------------------------------------------------
+def keystorePropsFile = rootProject.file('app/keystore.properties')
+def keystoreProps = new Properties()
+if (keystorePropsFile.exists()) {
+    keystoreProps.load(new FileInputStream(keystorePropsFile))
+}
+
+android {
+    namespace 'com.futureledger.app'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "com.futureledger.app"
+        minSdk 28
+        targetSdk 36
+        versionCode 1
+        versionName "1.0.0"
+    }
+
+    signingConfigs {
+        release {
+            if (keystorePropsFile.exists()) {
+                storeFile file(keystoreProps['storeFile'] ?: 'release.keystore')
+                storePassword keystoreProps['storePassword']
+                keyAlias keystoreProps['keyAlias']
+                keyPassword keystoreProps['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig keystorePropsFile.exists() ? signingConfigs.release : null
+        }
+        debug {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'com.google.android.material:material:1.11.0'
+}

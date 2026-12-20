@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 主题色取自未来财商主色 Royal Plum #6D2E6B，
+         启动时的窗口底色用页面底色 #F5F5F7，避免打开瞬间闪一下深色 -->
+    <style name="AppTheme" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">#6D2E6B</item>
+        <item name="colorPrimaryDark">#532152</item>
+        <item name="colorAccent">#6D2E6B</item>
+        <item name="android:windowBackground">#F5F5F7</item>
+        <item name="android:statusBarColor">#F5F5F7</item>
+        <item name="android:navigationBarColor">#F5F5F7</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+
+    <style name="ExitDialogTheme" parent="Theme.AppCompat.Light.Dialog.Alert">
+        <item name="colorPrimary">#6D2E6B</item>
+        <item name="colorAccent">#6D2E6B</item>
+        <item name="android:windowMinWidthMajor">75%</item>
+        <item name="android:windowMinWidthMinor">75%</item>
+        <item name="android:windowBackground">@drawable/dialog_background</item>
+    </style>
+</resources>
